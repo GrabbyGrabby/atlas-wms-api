@@ -6,6 +6,7 @@ from django.urls import include, path
 from warehouse.views import HealthCheckView
 
 urlpatterns = [
+    path("", HealthCheckView.as_view(), name="root-status"),
     path("health/", HealthCheckView.as_view(), name="health-root"),
     path("api/health/", HealthCheckView.as_view(), name="health-api"),
     path("admin/", admin.site.urls),
